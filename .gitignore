@@ -1,0 +1,12 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Flutter & Dart
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/android/.gradle/
