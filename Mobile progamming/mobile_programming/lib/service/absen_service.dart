@@ -8,8 +8,8 @@ class AbsenService {
   // Memasukkan pengaturan timeout langsung ke dalam BaseOptions Dio
   final Dio _dio = Dio(
     BaseOptions(
-      connectTimeout: const Duration(seconds: 30),
-      receiveTimeout: const Duration(seconds: 30),
+      connectTimeout: const Duration(seconds: 120),
+      receiveTimeout: const Duration(seconds: 120),
     ),
   );
 

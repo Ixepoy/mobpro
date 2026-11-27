@@ -8,7 +8,10 @@ from deepface import DeepFace
 app = Flask(__name__)
 
 # PERBAIKAN: Lokasi folder database dikembalikan ke backend_absensi
-DB_PATH = r"C:\Users\Thinkpad X13\Documents\Coding\backend_absensi\database_wajah"
+# DB_PATH = r"C:\Users\Thinkpad X13\Documents\Coding\backend_absensi\database_wajah"
+# Otomatis mengarah ke folder database_wajah di dalam backend_absensi
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "database_wajah")
 THRESHOLD = 0.40
 
 @app.route('/absen', methods=['POST'])
