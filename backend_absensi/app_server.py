@@ -46,6 +46,13 @@ def proses_absen():
             distance_metric="cosine",
             enforce_detection=False
         )
+        # Tolak jika DeepFace menemukan lebih dari 1 wajah dalam foto kiriman
+        if len(dfs) > 1:
+            print(f"[WARNING] Terdeteksi {len(dfs)} wajah dalam foto. Absensi ditolak.")
+            return jsonify({
+                "status": "gagal",
+                "pesan": f"Terdeteksi {len(dfs)} wajah di kamera. Pastikan hanya Anda sendiri di depan layar."
+            })
 
         if len(dfs) > 0 and not dfs[0].empty:
             df = dfs[0]
